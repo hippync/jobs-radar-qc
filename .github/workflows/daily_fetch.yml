@@ -32,3 +32,19 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python -m pipeline.orchestrator
+
+      # Expire the site's job caches so the next visitor sees this run's data
+      # instead of a stale cached value. A failure here doesn't fail the fetch:
+      # the data is already in Supabase and the caches still expire on their TTL.
+      - name: Refresh site cache
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://jobs-radar-qc.vercel.app' }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          if [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::warning::REVALIDATE_SECRET is not set; skipping cache refresh"
+            exit 0
+          fi
+          curl -fsS --retry 3 --retry-all-errors -X POST "$SITE_URL/api/revalidate" \
+            -H "Authorization: Bearer $REVALIDATE_SECRET"
