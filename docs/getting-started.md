@@ -60,6 +60,8 @@ cd frontend && npm install && npm run dev
 
 In production, both jobs run on GitHub Actions: [`daily_fetch.yml`](../.github/workflows/daily_fetch.yml) every day at 12:17 UTC (with a 00:17 UTC backup run) and [`weekly_enrich.yml`](../.github/workflows/weekly_enrich.yml) on Sundays at 13:00 UTC. They need the same secrets as `.env`.
 
+After each fetch, `daily_fetch.yml` calls `POST /api/revalidate` on the site so visitors see the new data immediately rather than a stale cached copy. That needs a `REVALIDATE_SECRET` set to the same random value in two places: the Vercel project's environment variables and the GitHub repo's Actions secrets (generate one with `openssl rand -hex 32`). If the site isn't at `https://jobs-radar-qc.vercel.app`, also set a `SITE_URL` Actions variable. Without the secret, the step logs a warning and caches fall back to their 15-minute TTL.
+
 ## 4. Test and lint
 
 ```bash

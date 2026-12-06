@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
+import { JOBS_CACHE_TAG } from "@/lib/cacheTags";
 import { Job } from "@/lib/types";
 import JobCard from "@/components/JobCard";
 import KpiStrip from "@/components/KpiStrip";
@@ -133,7 +134,7 @@ const fetchJobsCached = unstable_cache(
     return { jobs: (data ?? []) as Job[], total: count ?? 0 };
   },
   ["homepage-jobs-v1"],
-  { revalidate: CACHE_SECONDS },
+  { revalidate: CACHE_SECONDS, tags: [JOBS_CACHE_TAG] },
 );
 
 async function fetchJobs(filters: SearchParams): Promise<{ jobs: Job[]; total: number }> {
@@ -184,7 +185,7 @@ const fetchStatsCached = unstable_cache(async (): Promise<Stats> => {
     workplaceCounts: db.workplace_counts  ?? {},
     lastUpdated:     db.last_updated      ?? null,
   };
-}, ["homepage-stats-v1"], { revalidate: CACHE_SECONDS });
+}, ["homepage-stats-v1"], { revalidate: CACHE_SECONDS, tags: [JOBS_CACHE_TAG] });
 
 async function fetchStats(): Promise<Stats> {
   return fetchStatsCached();
@@ -221,7 +222,7 @@ const fetchContextualFacetsCached = unstable_cache(
     };
   },
   ["homepage-facets-v1"],
-  { revalidate: CACHE_SECONDS },
+  { revalidate: CACHE_SECONDS, tags: [JOBS_CACHE_TAG] },
 );
 
 async function fetchContextualFacets(filters: SearchParams, stats: Stats): Promise<FacetCounts> {
