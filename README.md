@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="frontend/app/icon.svg" width="72" alt="Jobs Radar QC logo: concentric radar rings">
-</p>
-
-<h1 align="center">Jobs Radar QC</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" width="100%" alt="Jobs Radar QC, job market data built with Python, Next.js, Supabase and Claude Haiku. A small mark of five squares, with a dot below that reaches them only through a bar, sits beside the tagline: Every tech job in Québec, straight from the source.">
+</picture>
 
 <p align="center">
   <b>Every live tech job in Montreal and Quebec, straight from the company's own ATS, and the stack each one is hiring for.</b><br>
@@ -13,9 +12,9 @@
   <a href="https://github.com/hippync/jobs-radar-qc/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hippync/jobs-radar-qc/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/hippync/jobs-radar-qc/actions/workflows/daily_fetch.yml"><img alt="Daily fetch" src="https://github.com/hippync/jobs-radar-qc/actions/workflows/daily_fetch.yml/badge.svg"></a>
   <a href="https://github.com/hippync/jobs-radar-qc/actions/workflows/weekly_enrich.yml"><img alt="Weekly enrich" src="https://github.com/hippync/jobs-radar-qc/actions/workflows/weekly_enrich.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-blue.svg?logo=python&logoColor=white">
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111.svg"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-111111.svg?logo=python&logoColor=white">
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?logo=next.js">
 </p>
 
 <p align="center">
@@ -61,6 +60,13 @@ Job hunting in Quebec tech means checking 50+ career pages every week. There's n
 I'm a software engineering student, and I was spending 20–30 minutes a week checking a dozen career pages by hand to see what the market actually wanted. Not what LinkedIn says, with its sponsored posts and stale listings, but what's live on the companies' own ATS right now. Jobs Radar QC automates that, and the radar shows which technologies are growing without reading every posting.
 
 ## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
+  <img src="docs/assets/flow-light.svg" width="100%" alt="Diagram of Jobs Radar QC: a daily rule-based pipeline goes from ATS specs to fetch, extract, store and site with no model. A weekly model pass enriches jobs, gated by a canonical list before reaching the store.">
+</picture>
+
+With the moving parts named:
 
 ```
 GitHub Actions ─► pipeline/ (daily) ─► Greenhouse · Lever · Workable · Workday

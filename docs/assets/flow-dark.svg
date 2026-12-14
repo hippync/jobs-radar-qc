@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+  <title id="title">How Jobs Radar QC works</title>
+  <desc id="desc">Diagram. Every day, a rule-based pipeline reads company ATS specs, fetches openings, extracts stack, seniority and location, and stores them for the site, without calling a model. Once a week, a model enriches what the rules missed, gated by a fixed canonical list before it reaches the store.</desc>
+  <rect x="0" y="0" width="1200" height="1" fill="#30363D"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" letter-spacing="2">
+  <line x1="40" y1="92" x2="1160" y2="92" stroke="#F0F0F0" stroke-width="2.5"/>
+  <polyline points="510,168 800,168" fill="none" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <polyline points="800,168 860,105.0" fill="none" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <rect x="27.0" y="79.0" width="26" height="26" fill="#F0F0F0"/>
+  <rect x="287.0" y="79.0" width="26" height="26" fill="#F0F0F0"/>
+  <rect x="547.0" y="79.0" width="26" height="26" fill="#F0F0F0"/>
+  <rect x="847.0" y="79.0" width="26" height="26" fill="#F0F0F0"/>
+  <rect x="1147.0" y="79.0" width="26" height="26" fill="#F0F0F0"/>
+  <circle cx="510" cy="168" r="13" fill="#F0614D"/>
+  <rect x="797.5" y="142.0" width="5" height="52" fill="#F0F0F0"/>
+  <text x="27.0" y="52" text-anchor="start" fill="#8B949E">ATS SPECS</text>
+  <text x="300" y="52" text-anchor="middle" fill="#8B949E">FETCH</text>
+  <text x="560" y="52" text-anchor="middle" fill="#8B949E">EXTRACT</text>
+  <text x="860" y="52" text-anchor="middle" fill="#8B949E">STORE</text>
+  <text x="1173.0" y="52" text-anchor="end" fill="#8B949E">SITE</text>
+  <text x="27.0" y="177" text-anchor="start" fill="#F0F0F0">WEEKLY</text>
+  <text x="510" y="218" text-anchor="middle" fill="#8B949E">ENRICH</text>
+  <text x="800" y="218" text-anchor="middle" fill="#8B949E">CANONICAL LIST</text>
+  </g>
+</svg>
