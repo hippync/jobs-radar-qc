@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Jobs Radar QC</title>
+  <desc id="desc">Jobs Radar QC, job market data built with Python, Next.js, Supabase and Claude Haiku. Beside the tagline, a small mark: a row of five solid squares for the daily rule-based pipeline, and below it a single dot for the weekly model pass, which reaches the row only through a vertical bar, the canonical list. Tagline: Every tech job in Québec, straight from the source.</desc>
+  <style>
+    .sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <g class="mono" font-size="22" letter-spacing="2.5" fill="#8B949E">
+    <text x="0" y="30">JOB MARKET DATA</text>
+    <text x="440" y="30">PYTHON · NEXT.JS · SUPABASE · HAIKU</text>
+    <text x="1200" y="30" text-anchor="end">LIVE</text>
+  </g>
+  <rect x="0" y="52" width="1200" height="3" fill="#F0F0F0"/>
+  <text class="sans" x="-8" y="222" font-size="158" font-weight="700" letter-spacing="-7.0" fill="#F0F0F0">Jobs Radar QC</text>
+  <rect x="0" y="282" width="1200" height="1" fill="#30363D"/>
+  <g transform="translate(0 322)">
+    <polyline points="22,52 84,52" fill="none" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <polyline points="86,52 119,26" fill="none" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <rect x="0"   y="0" width="22" height="22" fill="#F0F0F0"/>
+    <rect x="36"  y="0" width="22" height="22" fill="#F0F0F0"/>
+    <rect x="72"  y="0" width="22" height="22" fill="#F0F0F0"/>
+    <rect x="108" y="0" width="22" height="22" fill="#F0F0F0"/>
+    <rect x="144" y="0" width="22" height="22" fill="#F0F0F0"/>
+    <circle cx="11" cy="52" r="11" fill="#F0614D"/>
+    <rect x="82" y="36" width="4" height="32" fill="#F0F0F0"/>
+  </g>
+  <g class="sans" font-size="44" letter-spacing="-0.8">
+    <text x="440" y="342" fill="#F0F0F0" font-weight="500">Every tech job in Québec,</text>
+    <text x="440" y="392" fill="#8B949E" font-weight="400">straight from the source.</text>
+  </g>
+</svg>
